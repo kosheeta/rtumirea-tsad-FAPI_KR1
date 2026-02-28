@@ -13,3 +13,8 @@ class User(BaseModel):
 
 class UserWithIsAdult(User):
   is_adult: bool
+
+
+class Feedback(BaseModel):
+  name: str
+  message: str
