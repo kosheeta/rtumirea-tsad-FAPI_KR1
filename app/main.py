@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 
-from app.models import CalculateInput, User
+from app.models import CalculateInput, User, UserWithIsAdult
 
 app = FastAPI()
 
@@ -18,9 +18,14 @@ async def calculate(input: CalculateInput):
 
 
 users = [
-  User(id=1, name="Никита Кошеленко")
+  User(id=1, name="Никита Кошеленко", age=19)
 ]
 
 @app.get("/users")
 async def get_users():
   return users
+
+
+@app.post("/user")
+async def check_user_is_adult(user: User):
+  return UserWithIsAdult(id=user.id, name=user.name, age=user.age, is_adult=user.age >= 18)

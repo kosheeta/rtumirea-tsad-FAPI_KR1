@@ -9,3 +9,7 @@ class CalculateInput(BaseModel):
 class User(BaseModel):
   id: int
   name: str
+  age: int
+
+class UserWithIsAdult(User):
+  is_adult: bool
