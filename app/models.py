@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class CalculateInput(BaseModel):
@@ -16,5 +16,5 @@ class UserWithIsAdult(User):
 
 
 class Feedback(BaseModel):
-  name: str
-  message: str
+  name: str = Field(..., min_length=2, max_length=50)
+  message: str = Field(..., min_length=10, max_length=500)

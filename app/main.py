@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
 from app.models import CalculateInput, Feedback, User, UserWithIsAdult
@@ -33,7 +33,13 @@ async def check_user_is_adult(user: User):
 
 feedbacks: list[Feedback] = []
 
+forbidden_words = ["кринж", "рофл", "вайб"]
+
 @app.post("/feedback")
 async def receive_feedback(feedback: Feedback):
+  if any(fw in feedback.message for fw in forbidden_words):
+    raise HTTPException(status_code=400, detail="Использование недопустимых слов")
+
   feedbacks.append(feedback)
-  return {"message": f'Feedback received. Thank you, {feedback.name}.'}
+
+  return {"message": f'Спасибо, {feedback.name}! Ваш отзыв сохранён.'}
